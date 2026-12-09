@@ -10,3 +10,13 @@
 4. Запустите evidently → найдите дрифт
 5. Посчитайте fairness по sex
 6. Экспортируйте F1 в Prometheus → настройте алерт
+
+### Запуск
+
+1. main.ipynb
+2. docker compose -f .\task\monitoring\docker-compose.yml up -d
+
+
+### Prometheus
+
+Prometheus запускается в Docker и доступен по адресу [http://localhost:9090]. Ядро Jupyter запускает экспортёр на [http://localhost:8000/metrics]. Из контейнера Prometheus обращается к экспортёру по адресу `http://host.docker.internal:8000/metrics` и забирает метрики каждые 15 секунд.

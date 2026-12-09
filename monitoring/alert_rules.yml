@@ -7,7 +7,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "F1(bad) ниже 0.5 (сценарий {{ $labels.scenario }})"
+          summary: "F1(bad) ниже 0.5"
           description: "F1(bad) = {{ $value }}"
       - alert: ModelMetricsMissing
         expr: absent(model_f1_bad)
