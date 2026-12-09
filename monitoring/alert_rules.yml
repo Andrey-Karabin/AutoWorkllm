@@ -1,0 +1,18 @@
+groups:
+  - name: credit_model
+    rules:
+      - alert: ModelF1Low
+        expr: model_f1_bad < 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "F1(bad) ниже 0.5 (сценарий {{ $labels.scenario }})"
+          description: "F1(bad) = {{ $value }}"
+      - alert: ModelMetricsMissing
+        expr: absent(model_f1_bad)
+        for: 2m
+        labels:
+          severity: info
+        annotations:
+          summary: "Prometheus не получает метрики модели (ноутбук не запущен?)"
