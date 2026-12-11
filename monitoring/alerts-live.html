@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Алерты Prometheus</title>
+  <style>
+    body { margin: 0; }
+    iframe { display: block; width: 100%; height: 100dvh; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="alerts" src="http://localhost:9090/alerts" title="Алерты Prometheus"></iframe>
+  <script>
+    const alerts = document.querySelector("#alerts");
+    const alertsUrl = new URL(alerts.src);
+
+    setInterval(() => {
+      alertsUrl.searchParams.set("_refresh", Date.now());
+      alerts.src = alertsUrl.href;
+    }, 15_000);
+  </script>
+</body>
+</html>

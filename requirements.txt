@@ -1,0 +1,7 @@
+catboost==1.2.10
+evidently==0.7.23
+fastapi==0.166.0
+pandas==2.3.3
+prometheus-client==0.26.0
+scikit-learn==1.9.1
+uvicorn==0.56.0
